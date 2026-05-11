@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sistem Rekomendasi Olahraga</title>
+    <style>
+      /* 1. CSS VARIABLES (Tema) */
+      :root {
+        --bg-body: #f4f7f6;
+        --bg-card: #ffffff;
+        --text-main: #333333;
+        --text-sub: #555555;
+        --shadow: rgba(0, 0, 0, 0.1);
+        --btn-color: #4caf50;
+        --btn-hover: #45a049;
+        --btnkeluar-color: #ff7c7c;
+        --btntulisan-color: #ffffff;
+        --border-color: #000000;
+      }
+
+      /* Warna saat Dark Mode aktif */
+      .dark-mode {
+        --bg-body: #1a1a1a;
+        --bg-card: #2d2d2d;
+        --text-main: #ffffff;
+        --text-sub: #cccccc;
+        --shadow: rgba(0, 0, 0, 0.5);
+        --btn-color: #6200ee;
+        --btn-hover: #3700b3;
+        --btnkeluar-color: #ffffff;
+        --btntulisan-color: #000000;
+        --border-color: #6200ee;
+      }
+
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        transition: 0.3s;
+      }
+
+      .container {
+        background: var(--bg-card);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px var(--shadow);
+        width: 400px;
+        position: relative;
+        border: 2px solid var(--border-color);
+      }
+
+      /* Tombol Dark Mode di pojok kanan atas kartu */
+      .dark-toggle {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        cursor: pointer;
+        font-size: 20px;
+      }
+
+      h2 {
+        text-align: center;
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+      }
+      .option-group {
+        margin-bottom: 15px;
+      }
+      label {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-sub);
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 6px;
+        background-color: var(--btn-color);
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .btn-keluar {
+        background-color: var(--btnkeluar-color);
+        color: var(--btntulisan-color);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="dark-toggle" onclick="toggleDarkMode()" id="modeIcon">🌙</div>
+
+      <h2>Rekomendasi Olahraga</h2>
+
+      <div class="option-group">
+        <label
+          ><input type="checkbox" id="beratBadan" /> Ingin menurunkan berat
+          badan</label
+        >
+      </div>
+      <div class="option-group">
+        <label
+          ><input type="checkbox" id="santai" /> Suka olahraga santai</label
+        >
+      </div>
+      <div class="option-group">
+        <label
+          ><input type="checkbox" id="sendi" /> Memiliki masalah sendi</label
+        >
+      </div>
+      <div class="option-group">
+        <label
+          ><input type="checkbox" id="outdoor" /> Suka aktivitas outdoor</label
+        >
+      </div>
+      <div class="option-group">
+        <label><input type="checkbox" id="otot" /> Ingin membentuk otot</label>
+      </div>
+      <div class="option-group">
+        <label
+          ><input type="checkbox" id="stamina" /> Memiliki stamina rendah</label
+        >
+      </div>
+
+      <button onclick="tampilkanHasil()">TAMPILKAN HASIL</button>
+      <button class="btn-keluar" onclick="window.close()">KELUAR</button>
+    </div>
+
+    <script>
+      // FUNGSI DARK MODE
+      function toggleDarkMode() {
+        const body = document.body;
+        const icon = document.getElementById("modeIcon");
+
+        // Tambah/Hapus class .dark-mode pada body
+        body.classList.toggle("dark-mode");
+
+        // Ganti Icon
+        if (body.classList.contains("dark-mode")) {
+          icon.innerText = "☀️"; // Matahari saat gelap
+        } else {
+          icon.innerText = "🌙"; // Bulan saat terang
+        }
+      }
+
+      // LOGIKA REKOMENDASI (Sama seperti sebelumnya)
+      function tampilkanHasil() {
+        const getVal = (id) => document.getElementById(id).checked;
+
+        let hasil = "";
+        if (getVal("beratBadan") && getVal("outdoor")) hasil = "Jogging (R1)";
+        else if (getVal("santai") && getVal("sendi")) hasil = "Yoga (R2)";
+        else if (getVal("beratBadan") && getVal("sendi"))
+          hasil = "Bersepeda (R3)";
+        else if (getVal("otot")) hasil = "Gym/Fitness (R4)";
+        else if (getVal("stamina") && getVal("santai"))
+          hasil = "Jalan Santai (R5)";
+        else if (getVal("stamina") && getVal("sendi"))
+          hasil = "Senam Ringan (R6)";
+        else if (getVal("beratBadan") && getVal("stamina"))
+          hasil = "Jalan Santai (R7)";
+        else hasil = "Pilih kriteria terlebih dahulu.";
+
+        alert(hasil);
+      }
+    </script>
+  </body>
+</html>
